@@ -1,0 +1,20 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+from services import get_emission_factor_by_hs
+from engine import calculate_cbam_tax
+
+app = FastAPI(title="EcoTax-Gate CBAM API", version="0.1")
+
+class CBAMRequest(BaseModel):
+    hs_code: str
+    weight_kg: float
+    country: str = "Default/Global"
+
+@app.post("/calculate-cbam")
+def calculate_cbam(req: CBAMRequest):
+    result = calculate_cbam_tax(
+        hs_code=req.hs_code,
+        weight_kg=req.weight_kg,
+        country=req.country
+    )
+    return result
