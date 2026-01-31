@@ -39,4 +39,3 @@ def calculate_cbam_tax(
             "next_action": "Include in CBAM quarterly report"
         }
     }
-
